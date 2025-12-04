@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hi, Sayang 💖</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Font lucu -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Pacifico&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #ffe0f4;
+      --bg-2: #ffeaf9;
+      --card: #ffffff;
+      --primary: #ff72b2;
+      --soft: #ffd4ea;
+      --text: #3b2438;
+      --accent: #ffb6de;
+      --accent-2: #ffc96b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top, #ffe0f4 0, #ffeaf9 35%, #fff 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      color: var(--text);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    /* banner happy birthday di atas */
+    .top-banner {
+      position: absolute;
+      top: 0.7rem;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 0.45rem 1.2rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 8px 18px rgba(255, 114, 178, 0.4);
+      border: 1px solid var(--soft);
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      z-index: 2;
+    }
+
+    .top-banner span.emoji {
+      font-size: 1.1rem;
+      animation: bounce 1.4s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .card-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      z-index: 1;
+    }
+
+    /* pita di atas card */
+    .ribbon {
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 36px;
+      background: linear-gradient(135deg, #ff9ecd, #ff72b2);
+      border-radius: 999px;
+      box-shadow: 0 8px 16px rgba(255, 114, 178, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      color: #fff;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .ribbon::before,
+    .ribbon::after {
+      content: "";
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      background: linear-gradient(135deg, #ff9ecd, #ff72b2);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      top: 20px;
+      opacity: 0.9;
+    }
+
+    .ribbon::before {
+      left: -12px;
+      transform: rotate(-16deg);
+    }
+
+    .ribbon::after {
+      right: -12px;
+      transform: rotate(16deg);
+    }
+
+    .card {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(145deg, #ffffff, #ffeef9);
+      border-radius: 28px;
+      padding: 2.6rem 1.4rem 2.1rem;
+      box-shadow: 0 18px 40px rgba(255, 114, 178, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .card::before,
+    .card::after {
+      content: "";
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(3px);
+      opacity: 0.7;
+      z-index: -1;
+    }
+
+    .card::before {
+      width: 190px;
+      height: 190px;
+      background: #ffd4ea;
+      top: -80px;
+      right: -40px;
+    }
+
+    .card::after {
+      width: 170px;
+      height: 170px;
+      background: #ffe2ff;
+      bottom: -70px;
+      left: -40px;
+    }
+
+    .balloon-row {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .balloon-row span {
+      display: inline-block;
+      margin: 0 0.1rem;
+      animation: floatBalloon 2.3s ease-in-out infinite;
+    }
+
+    .balloon-row span:nth-child(2) { animation-delay: 0.2s; }
+    .balloon-row span:nth-child(3) { animation-delay: 0.4s; }
+    .balloon-row span:nth-child(4) { animation-delay: 0.6s; }
+    .balloon-row span:nth-child(5) { animation-delay: 0.8s; }
+
+    @keyframes floatBalloon {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--soft);
+      margin-bottom: 0.9rem;
+    }
+
+    .chip-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--primary);
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.5; }
+    }
+
+    .title {
+      font-size: 1.35rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-bottom: 1.1rem;
+    }
+
+    .input-group {
+      text-align: left;
+      margin-bottom: 1.1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      margin-bottom: 0.25rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--soft);
+      outline: none;
+      font-size: 0.9rem;
+      background: #fff;
+      box-shadow: 0 6px 18px rgba(255, 163, 209, 0.5);
+    }
+
+    input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 7px 20px rgba(255, 114, 178, 0.6);
+    }
+
+    .btn {
+      margin-top: 0.45rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      background: radial-gradient(circle at top left, #ffb4da, #ff72b2);
+      color: #fff;
+      box-shadow: 0 12px 24px rgba(255, 114, 178, 0.7);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 16px 30px rgba(255, 114, 178, 0.85);
+    }
+
+    .btn:active {
+      transform: translateY(0) scale(0.97);
+      box-shadow: 0 9px 18px rgba(255, 114, 178, 0.7);
+    }
+
+    .hint {
+      font-size: 0.75rem;
+      margin-top: 0.25rem;
+      opacity: 0.85;
+    }
+
+    .name-display {
+      margin-top: 1.7rem;
+      font-family: "Pacifico", cursive;
+      font-size: 1.9rem;
+      color: var(--primary);
+      letter-spacing: 0.06em;
+      position: relative;
+      display: inline-block;
+      padding: 0.15rem 0.4rem;
+    }
+
+    .name-display::before {
+      content: "🎀";
+      position: absolute;
+      left: -1.2rem;
+      top: -0.4rem;
+      font-size: 1.1rem;
+    }
+
+    .name-display::after {
+      content: "🎁";
+      position: absolute;
+      right: -1.3rem;
+      bottom: -0.5rem;
+      font-size: 1.1rem;
+    }
+
+    .undertext {
+      margin-top: 0.35rem;
+      font-size: 0.78rem;
+      opacity: 0.85;
+    }
+
+    /* "kado" di bagian bawah card */
+    .gift-box {
+      margin-top: 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      font-size: 0.85rem;
+    }
+
+    .gift-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #ff9ecd, #ff72b2);
+      position: relative;
+      box-shadow: 0 10px 20px rgba(255, 114, 178, 0.65);
+    }
+
+    .gift-icon::before,
+    .gift-icon::after {
+      content: "";
+      position: absolute;
+      background: rgba(255, 255, 255, 0.92);
+    }
+
+    .gift-icon::before {
+      width: 6px;
+      height: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .gift-icon::after {
+      height: 6px;
+      width: 100%;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .gift-bow {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 2px;
+      font-size: 0.7rem;
+    }
+
+    .gift-bow span {
+      display: inline-block;
+      animation: bowWiggle 1.6s ease-in-out infinite;
+    }
+
+    .gift-bow span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    @keyframes bowWiggle {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-1px) rotate(4deg); }
+    }
+
+    .gift-text span {
+      display: block;
+    }
+
+    /* floating hearts */
+    .floating-heart {
+      position: fixed;
+      font-size: 1.1rem;
+      animation: floatUp 7s linear infinite;
+      opacity: 0.9;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(110vh) translateX(0) scale(0.7);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-10vh) translateX(30px) scale(1.25);
+        opacity: 0;
+      }
+    }
+
+    /* confetti kecil */
+    .confetti-dot {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      opacity: 0.7;
+      animation: confettiFall 6s linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translateY(-10vh) translateX(0);
+      }
+      100% {
+        transform: translateY(110vh) translateX(20px);
+      }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.6s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* ===== HALAMAN 2: VERIFIKASI ADE TERCINTA ===== */
+    .verify-title {
+      font-size: 1.25rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .verify-sub {
+      font-size: 0.88rem;
+      opacity: 0.9;
+      margin-bottom: 1rem;
+    }
+
+    .verify-list {
+      margin-top: 0.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      text-align: left;
+    }
+
+    .verify-item {
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid var(--soft);
+      padding: 0.65rem 0.75rem;
+      background: rgba(255, 255, 255, 0.92);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.08s ease;
+    }
+
+    .verify-item:hover {
+      background: #ffe7f5;
+      box-shadow: 0 8px 18px rgba(255, 114, 178, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .verify-item.active {
+      background: #ffe0f2;
+      box-shadow: 0 10px 20px rgba(255, 114, 178, 0.45);
+      border-color: #ff9ecd;
+    }
+
+    .verify-heart {
+      font-size: 1.3rem;
+      width: 1.6rem;
+      text-align: center;
+    }
+
+    .verify-text {
+      flex: 1;
+    }
+
+    .verify-hint {
+      margin-top: 0.9rem;
+      font-size: 0.8rem;
+      opacity: 0.9;
+      text-align: center;
+    }
+
+    .verify-hint strong {
+      color: var(--primary);
+    }
+
+    /* ===== HALAMAN 3: UCAPAN NGETIK + AUDIO ===== */
+    .detected-icon {
+      font-size: 2.4rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .detected-title {
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    .detected-big {
+      font-family: "Pacifico", cursive;
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin: 0.3rem 0 0.8rem;
+    }
+
+    .typing-box {
+      margin: 0.6rem auto 0;
+      padding: 0.9rem 0.8rem;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fff7fc, #ffe2f4);
+      border: 1px dashed rgba(255, 114, 178, 0.7);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      min-height: 110px;
+      max-height: 230px;        /* >>> biar ga kepanjangan */
+      overflow-y: auto;         /* >>> scroll di dalam box */
+      text-align: left;
+      position: relative;
+      -webkit-overflow-scrolling: touch; /* halus di HP */
+      padding-right: 0.6rem;    /* kasih space biar teks ga ketutup scrollbar */
+    }
+
+    #typing-text {
+      white-space: pre-wrap;
+    }
+
+    .caret {
+      display: inline-block;
+      margin-left: 2px;
+      width: 8px;
+      animation: blink 0.9s step-end infinite;
+    }
+
+    @keyframes blink {
+      50% { opacity: 0; }
+    }
+
+    .music-note {
+      margin-top: 0.9rem;
+      font-size: 0.78rem;
+      opacity: 0.85;
+    }
+
+    @media (min-width: 720px) {
+      .card {
+        padding: 2.7rem 2rem 2.2rem;
+      }
+      .title {
+        font-size: 1.45rem;
+      }
+      .name-display {
+        font-size: 2rem;
+      }
+      .detected-big {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Banner Happy Birthday kecil di atas -->
+  <div class="top-banner">
+    <span class="emoji">🎂</span>
+    <span>Happy Birthday, bayi sayangku 💖</span>
+    <span class="emoji">🎈</span>
+  </div>
+
+  <!-- hearts & confetti mengambang -->
+  <script>
+    for (let i = 0; i < 22; i++) {
+      const heart = document.createElement("div");
+      heart.className = "floating-heart";
+      heart.textContent = Math.random() > 0.5 ? "💖" : "💕";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDelay = Math.random() * 8 + "s";
+      heart.style.animationDuration = 6 + Math.random() * 5 + "s";
+      document.body.appendChild(heart);
+    }
+
+    const confettiColors = ["#ff72b2", "#ffb6de", "#ffc96b", "#ff8bbd"];
+    for (let i = 0; i < 26; i++) {
+      const dot = document.createElement("div");
+      dot.className = "confetti-dot";
+      dot.style.left = Math.random() * 100 + "vw";
+      dot.style.top = Math.random() * 100 + "vh";
+      dot.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+      dot.style.animationDelay = Math.random() * 6 + "s";
+      dot.style.animationDuration = 5 + Math.random() * 4 + "s";
+      document.body.appendChild(dot);
+    }
+  </script>
+
+  <!-- STEP 1: HALAMAN MASUK / KADO -->
+  <div class="card-wrapper" id="step1">
+    <div class="ribbon">for you 💝</div>
+
+    <div class="card fade-in">
+      <div class="balloon-row">
+        <span>🎈</span><span>🎉</span><span>🎂</span><span>🎁</span><span>✨</span>
+      </div>
+
+      <div class="chip">
+        <div class="chip-dot"></div>
+        <span>khusus buat satu orang paling spesial 💗</span>
+      </div>
+
+      <div class="title">Masuk dulu sini, sayang 🐻</div>
+      <p class="subtitle">
+        Sebelum kamu buka kado digital ini, tulis dulu namamu di bawah ya.
+      </p>
+
+      <div class="input-group">
+        <label for="nama">Masukkan namamu</label>
+        <input id="nama" type="text" />
+        <div class="hint">isi yang bener jangan gabener awas luwh 😼</div>
+      </div>
+
+      <button class="btn" id="open-gift-btn">
+        Buka kadonya 🎁
+      </button>
+
+      <div class="name-display">
+        Fathonah Salsabillah
+      </div>
+      <div class="undertext">
+        (from ammar al hafizd)
+      </div>
+
+      <div class="gift-box">
+        <div class="gift-icon">
+          <div class="gift-bow">
+            <span>🎀</span><span>🎀</span>
+          </div>
+        </div>
+        <div class="gift-text">
+          <span>di dalam sini ada kepo</span>
+          <span>bukaa aja bukaa adeee</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 2: VERIFIKASI ADE TERCINTA -->
+  <div class="card-wrapper hidden" id="step2">
+    <div class="ribbon">cek dulu 💌</div>
+
+    <div class="card fade-in">
+      <div class="chip">
+        <div class="chip-dot"></div>
+        <span>verifikasi dulu… bener ini ade tercinta? 😼</span>
+      </div>
+
+      <div class="verify-title">Apakah ini ade tercinta?</div>
+      <p class="verify-sub">
+        Jawab jujur ya, tinggal pencet love-nya.  
+        Kalau semua <strong>love-nya nyala merah</strong>, sistem bakal auto ngedeteksi kamu. 💘
+      </p>
+
+      <div class="verify-list">
+        <button class="verify-item" data-checked="false">
+          <span class="verify-heart">🖤</span>
+          <span class="verify-text">cantik, lucuuuu, imutttt</span>
+        </button>
+        <button class="verify-item" data-checked="false">
+          <span class="verify-heart">🖤</span>
+          <span class="verify-text">adeee sayang aa enggaaa?</span>
+        </button>
+        <button class="verify-item" data-checked="false">
+          <span class="verify-heart">🖤</span>
+          <span class="verify-text">bawellll, ceriwitttt, nynyny mlu</span>
+        </button>
+        <button class="verify-item" data-checked="false">
+          <span class="verify-heart">🖤</span>
+          <span class="verify-text">adeee ga akan ninggalin aa kan?</span>
+        </button>
+        <button class="verify-item" data-checked="false">
+          <span class="verify-heart">🖤</span>
+          <span class="verify-text">adee lucuuu cinta aa</span>
+        </button>
+      </div>
+
+      <div class="verify-hint">
+        kalau semuanya udah <strong>❤️ merah</strong>, berarti fix ini ade tercinta.
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3: UCAPAN NGETIK + AUDIO -->
+  <div class="card-wrapper hidden" id="step3">
+    <div class="ribbon">detected 💗</div>
+
+    <div class="card fade-in">
+      <div class="detected-icon">💘</div>
+      <div class="detected-title">Terdeteksi:</div>
+      <div class="detected-big">ini ade tercinta aa 🤍</div>
+
+      <div class="typing-box">
+        <span id="typing-text"></span><span id="typing-caret" class="caret">|</span>
+      </div>
+
+      <!-- Musik background (isi src sendiri) -->
+      <audio id="bg-music" loop>
+        <!-- GANTI src DI BAWAH INI PAKE LAGU KAMU -->
+        <source src="Monokrom.mp3" type="audio/mpeg" />
+      </audio>
+      <div class="music-note">
+        (klik layar sekali biar ada laguna)
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // pindah dari step1 -> step2
+    const step1 = document.getElementById("step1");
+    const step2 = document.getElementById("step2");
+    const step3 = document.getElementById("step3");
+    const openGiftBtn = document.getElementById("open-gift-btn");
+    const nameInput = document.getElementById("nama");
+
+    openGiftBtn.addEventListener("click", () => {
+      const nama = nameInput.value.trim();
+      // kalau mau, nama bisa dipakai buat next step
+      step1.classList.add("hidden");
+      step2.classList.remove("hidden");
+    });
+
+    // logika love ceklis di step2
+    const verifyItems = document.querySelectorAll(".verify-item");
+    const bgMusic = document.getElementById("bg-music");
+
+    verifyItems.forEach((item) => {
+      item.addEventListener("click", () => {
+        const checked = item.getAttribute("data-checked") === "true";
+        const newState = !checked;
+        const heart = item.querySelector(".verify-heart");
+
+        item.setAttribute("data-checked", newState ? "true" : "false");
+        item.classList.toggle("active", newState);
+        heart.textContent = newState ? "❤️" : "🖤";
+
+        checkAllVerified();
+      });
+    });
+
+    // ----- TYPING EFFECT -----
+    const typingElement = document.getElementById("typing-text");
+    const caretElement = document.getElementById("typing-caret");
+
+    const message =
+"hallo sayangku yang paling cantik… hari ini kamu ulang tahun ya?\n" +
+"aa cuma mau bilang… happy birthday cintaku, manusia paling manis yang pernah masuk ke hidup aa.\n\n" +
+
+"hari ini kamu nambah umur, tapi di mata aa kamu tetep jadi perempuan kecil yang gemesin banget,\n" +
+"yang tiap hari bisa bikin aa senyum sendiri cuma gara-gara kamu ngomel, kamu manja,\n" +
+"atau cuma bilang 'aa' doang.\n\n" +
+
+"semoga di umur kamu yang baru ini semua yang kamu pengen bisa kamu capai ya sayang.\n" +
+"aa selalu doa yang terbaik buat kamu… semoga Tuhan selalu jagain kamu,\n" +
+"sehatin kamu, bahagiain kamu, dan semoga semesta selalu baik sama kamu.\n\n" +
+
+"dan sayang…\n" +
+"aa berharap banget tahun depan aa masih ada di sebelah kamu,\n" +
+"masih bisa bilang 'selamat ulang tahun' lagi ke perempuan yang aa sayang banget ini.\n\n" +
+
+"aa mau kamu tau satu hal…\n" +
+"apapun yang terjadi nanti, aa selalu berharap kamu ga pergi.\n" +
+"aa sayang kamu dengan cara paling tulus yang aa bisa.\n\n" +
+
+"makin sabar ya sayang, makin kuat, makin lembut hatinya,\n" +
+"dan semoga kamu tetep jadi sosok yang bikin hati aa hangat tiap hari.\n\n" +
+
+"terima kasih ya udah lahir ke dunia ini…\n" +
+"dan terima kasih udah izinin aa sayang sama kamu.\n\n" +
+
+"semoga kamu terus sama aa,\n" +
+"dan semoga bahagianya kamu itu… aa bisa jadi salah satu alasannya.\n\n" +
+
+"my best wishes for you, my love.\n" +
+"happy birthday, cantikku. 💖";
+
+    let typingIndex = 0;
+
+    function startTyping() {
+      typingIndex = 0;
+      typingElement.textContent = "";
+      caretElement.style.display = "inline-block";
+      typeNextChar();
+    }
+
+    function typeNextChar() {
+      if (typingIndex < message.length) {
+        const char = message[typingIndex];
+        typingElement.textContent += char;
+        typingIndex++;
+
+        let delay = 45;
+        if (char === "," || char === " ") delay = 35;
+        if (char === "." || char === "\n") delay = 120;
+
+        setTimeout(typeNextChar, delay);
+      } else {
+        caretElement.style.display = "none";
+        // typing selesai
+      }
+    }
+
+    // fungsi buat mulai musik + fallback klik sekali
+    function startMusic() {
+      if (!bgMusic) return;
+      bgMusic.play().catch(() => {
+        const onceHandler = () => {
+          bgMusic.play().catch(() => {});
+          document.body.removeEventListener("click", onceHandler);
+        };
+        document.body.addEventListener("click", onceHandler);
+      });
+    }
+
+    function goToStep3() {
+      step2.classList.add("hidden");
+      step3.classList.remove("hidden");
+      startMusic();   // musik mulai pas masuk halaman terakhir
+      startTyping();  // langsung mulai efek typing
+    }
+
+    function checkAllVerified() {
+      const allChecked = Array.from(verifyItems).every(
+        (item) => item.getAttribute("data-checked") === "true"
+      );
+
+      if (allChecked) {
+        setTimeout(() => {
+          goToStep3();
+        }, 600);
+      }
+    }
+  </script>
+</body>
+</html>
